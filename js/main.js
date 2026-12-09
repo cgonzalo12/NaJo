@@ -1,4 +1,5 @@
-// Najo — menú mobile, sombra del header, aparición al hacer scroll, flechas del carrusel, año del footer.
+// Najo — menú mobile, sombra del header, aparición al hacer scroll, flechas del carrusel,
+// "Leer más" de las reseñas, año del footer.
 // El scroll suave lo resuelve CSS (scroll-behavior), respetando prefers-reduced-motion.
 
 // Se carga en <head> sin defer para marcar .js antes del primer pintado
@@ -72,6 +73,113 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
     revealItems.forEach((item) => observer.observe(item));
+  }
+
+  // ---------- Opiniones: "Leer más" ----------
+  // El CSS recorta el texto a 6 líneas (solo con .js). El botón aparece solo si
+  // el texto no entra. Al cambiar de reseña, la expandida se vuelve a recortar:
+  // si no, el carrusel quedaría con la altura de la reseña larga.
+  // Al recortar se compensa el scroll de la página para que no "salte":
+  // el elemento de referencia (la fila de flechas o el botón) queda en el mismo
+  // lugar de la pantalla y, si el panel quedó arriba de la pantalla, se lo trae.
+  const reviewsTrack = document.getElementById('carrusel-opiniones');
+  if (reviewsTrack) {
+    const reviews = Array.from(reviewsTrack.querySelectorAll('.review'));
+    const reviewsCarousel = reviewsTrack.closest('[data-carousel]');
+    const controls = reviewsCarousel.querySelector('.carousel__controls');
+
+    const parts = (review) => ({
+      text: review.querySelector('.review__text'),
+      button: review.querySelector('.review__more'),
+    });
+
+    const setExpanded = (review, open) => {
+      const { text, button } = parts(review);
+      text.classList.toggle('is-expanded', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Leer menos' : 'Leer más';
+    };
+
+    // Mostrar "Leer más" solo donde el texto recortado no entra
+    const checkOverflow = () => {
+      reviews.forEach((review) => {
+        const { text, button } = parts(review);
+        if (text.classList.contains('is-expanded')) return;
+        button.hidden = text.scrollHeight <= text.clientHeight + 1;
+      });
+    };
+
+    const isOnScreen = (el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    };
+
+    // Recorta y compensa el scroll de la página
+    const collapse = (targets, anchor, activeReview) => {
+      if (!targets.length) return;
+      const keepAnchor = anchor && isOnScreen(anchor);
+      const before = keepAnchor ? anchor.getBoundingClientRect().top : 0;
+
+      targets.forEach((review) => setExpanded(review, false));
+
+      if (keepAnchor) {
+        const shift = anchor.getBoundingClientRect().top - before;
+        if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+      }
+
+      // Si el panel quedó arriba de la pantalla (debajo del header), se lo trae
+      const minTop = header.offsetHeight + 16;
+      const panelTop = activeReview.getBoundingClientRect().top;
+      if (panelTop < minTop) {
+        window.scrollBy({ top: panelTop - minTop, behavior: reduceMotion ? 'instant' : 'smooth' });
+      }
+    };
+
+    const expandedReviews = () => reviews.filter((review) => parts(review).text.classList.contains('is-expanded'));
+
+    const activeIndex = () => {
+      const step = reviewsTrack.firstElementChild.getBoundingClientRect().width
+        + (parseFloat(getComputedStyle(reviewsTrack).columnGap) || 0);
+      return Math.min(reviews.length - 1, Math.max(0, Math.round(reviewsTrack.scrollLeft / step)));
+    };
+
+    reviews.forEach((review) => {
+      const { button } = parts(review);
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-expanded') === 'true') {
+          collapse([review], button, review);
+        } else {
+          setExpanded(review, true);
+        }
+      });
+    });
+
+    // Flechas: se recorta ANTES de desplazar (este listener se registra antes
+    // que el del carrusel genérico), con la fila de flechas como referencia
+    reviewsCarousel.querySelectorAll('[data-carousel-prev], [data-carousel-next]').forEach((arrow) => {
+      arrow.addEventListener('click', () => {
+        if (arrow.getAttribute('aria-disabled') === 'true') return;
+        const direction = arrow.hasAttribute('data-carousel-next') ? 1 : -1;
+        const target = reviews[Math.min(reviews.length - 1, Math.max(0, activeIndex() + direction))];
+        collapse(expandedReviews(), controls, target);
+      });
+    });
+
+    // Deslizamiento con el dedo o teclado: se recorta cuando el scroll se detiene
+    let settleTimer;
+    const onSettle = () => {
+      const active = reviews[activeIndex()];
+      collapse(expandedReviews().filter((review) => review !== active), controls, active);
+    };
+    reviewsTrack.addEventListener('scroll', () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(onSettle, 150);
+    }, { passive: true });
+
+    checkOverflow();
+    window.addEventListener('resize', checkOverflow);
+    // La fuente web cambia el largo de las líneas: volver a medir al cargarla
+    if (document.fonts) document.fonts.ready.then(checkOverflow);
   }
 
   // ---------- Carrusel: flechas anterior/siguiente y contador ----------

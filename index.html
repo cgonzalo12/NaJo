@@ -264,8 +264,83 @@
 
     <section class="section section--dark" id="opiniones" aria-labelledby="opiniones-titulo">
       <div class="container">
-        <h2 id="opiniones-titulo">Lo que dicen nuestros pacientes</h2>
-        <!-- Reseñas: feat/opiniones -->
+        <div class="section__header reviews-header">
+          <h2 id="opiniones-titulo">Lo que dicen nuestros pacientes</h2>
+        </div>
+
+        <!-- Reseñas reales de Google, texto copiado tal cual (ver CONTENIDO.md).
+             Mobile: una por vez, con flechas y contador debajo: ‹ 1 / 4 ›.
+             Desde 768px: grilla de 2 con altura natural, sin flechas ni contador.
+             "Leer más": sin JS el texto se ve completo; con JS se recorta y el botón
+             aparece solo si el texto no entra. Al cambiar de reseña, la que estaba
+             expandida se vuelve a recortar (así el carrusel recupera su altura). -->
+        <div class="carousel carousel--reviews" data-carousel data-reveal>
+          <ul class="carousel__track" id="carrusel-opiniones" tabindex="0" aria-label="Reseñas de pacientes">
+            <li class="review">
+              <figure class="review__figure">
+                <div class="review__meta">
+                  <span class="stars" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg></span>
+                  <span class="review__source">Reseña de Google</span>
+                </div>
+                <blockquote class="review__quote">
+                  <p class="review__text" id="resena-eliana">Nunca fui atendida con tanta amabilidad en ningún otro centro de salud. Fui por una urgencia porque no podía más del dolor. Pregunte si podía asistir y a los 5min de haber llegado al consultorio ya me estaban atendiendo. Todo el procedimiento fue explicado y el doctor más que empático con mi situación. Gracias doctor Tesone y a la recepcionista. Vale cada centavo que cuesta la consulta, es excelente el trato. Gracias!!</p>
+                </blockquote>
+                <button class="review__more" type="button" aria-expanded="false" aria-controls="resena-eliana" hidden>Leer más</button>
+                <figcaption class="review__author">Eliana R.</figcaption>
+              </figure>
+            </li>
+            <li class="review">
+              <figure class="review__figure">
+                <div class="review__meta">
+                  <span class="stars" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg></span>
+                  <span class="review__source">Reseña de Google</span>
+                </div>
+                <blockquote class="review__quote">
+                  <p class="review__text" id="resena-luka">Fui ayer de urgencia por una muela de juicio que me estaba matando del dolor! 16:30 pregunte si podía ir, me dieron turno a las 17hs. Y ya a las 18hs estaba a fuera sin dolor y sin la muela de juicio! Me atendió la doctora Nadia. Totalmente recomendable, muy prolijo, muy rápido y sobre todo no te hace doler! Muchas gracias por la excelente atención.</p>
+                </blockquote>
+                <button class="review__more" type="button" aria-expanded="false" aria-controls="resena-luka" hidden>Leer más</button>
+                <figcaption class="review__author">Luka T.</figcaption>
+              </figure>
+            </li>
+            <li class="review">
+              <figure class="review__figure">
+                <div class="review__meta">
+                  <span class="stars" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg></span>
+                  <span class="review__source">Reseña de Google</span>
+                </div>
+                <blockquote class="review__quote">
+                  <p class="review__text" id="resena-mayra">Muy buena experiencia!!! Me atendió Virginia, que paciencia y que contención!!! Ya que tengo como miedo jeje, si si a mi edad. Domingo 23hs aprox perdí producto de un mal arreglo(realizado en otro lugar),mando un mensajito a esa hora y muy amablemente me explicaron cómo trabajan y me dieron turno para el día siguiente!! Así que hoy ya está solucionado , gracias</p>
+                </blockquote>
+                <button class="review__more" type="button" aria-expanded="false" aria-controls="resena-mayra" hidden>Leer más</button>
+                <figcaption class="review__author">Mayra G.</figcaption>
+              </figure>
+            </li>
+            <li class="review">
+              <figure class="review__figure">
+                <div class="review__meta">
+                  <span class="stars" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg></span>
+                  <span class="review__source">Reseña de Google</span>
+                </div>
+                <blockquote class="review__quote">
+                  <p class="review__text" id="resena-nora">Quiero agradecer profundamente a la Dra. Nadia por la atención que me brindó hoy, feriado del 1° de mayo (Día del Trabajador), ante una urgencia odontológica. Llegué con una situación compleja: la pérdida de una pared en una muela con tratamiento de conducto, que además funciona como soporte de mi prótesis. Desde el primer momento, me explicó con claridad el estado de la pieza y decidió realizar una reconstrucción definitiva con resina compuesta, priorizando tanto la funcionalidad como la durabilidad del trabajo. Destaco especialmente su dedicación y compromiso: no solo realizó la reconstrucción de manera minuciosa, sino que también se tomó el tiempo de probar la prótesis conmigo, ajustarla cuidadosamente y asegurarse de que quedara cómoda, firme y funcional antes de que me retirara. Viniendo desde lejos, fue muy importante para mi irme con la tranquilidad de que el trabajo estaba bien resuelto. Profesionalismo, claridad y una atención humana poco frecuente, más aún en un día feriado. Totalmente recomendable.</p>
+                </blockquote>
+                <button class="review__more" type="button" aria-expanded="false" aria-controls="resena-nora" hidden>Leer más</button>
+                <figcaption class="review__author">Nora P.</figcaption>
+              </figure>
+            </li>
+          </ul>
+          <!-- Flechas y contador en una fila debajo de la reseña: ‹ 1 / 4 › (solo con JS) -->
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-carousel-prev aria-controls="carrusel-opiniones" aria-label="Reseña anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="carousel__status" aria-live="polite" aria-atomic="true"><span class="visually-hidden">Reseña </span><span data-carousel-current>1</span><span aria-hidden="true"> / </span><span class="visually-hidden"> de </span><span data-carousel-total>4</span></p>
+            <button class="carousel__btn" type="button" data-carousel-next aria-controls="carrusel-opiniones" aria-label="Reseña siguiente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+
+        <div class="reviews-more">
+          <!-- [CONFIRMAR] Link de búsqueda: reemplazar por el link directo de la ficha de Google si el cliente lo pasa -->
+          <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Odontologia+NAJO+24+hs+Florencio+Varela" target="_blank" rel="noopener">Ver todas las reseñas en Google</a>
+        </div>
       </div>
     </section>
 

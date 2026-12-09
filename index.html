@@ -84,24 +84,39 @@
     <section class="hero" id="inicio">
       <div class="container hero__grid">
         <div class="hero__text" data-reveal-group>
-          <!-- feat/hero: antes del h1, <p class="status"><span class="status__dot" aria-hidden="true"></span>Guardia 24 hs</p> -->
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Guardia 24 hs</p>
           <h1>Odontología integral y belleza facial en Florencio Varela</h1>
-          <!-- feat/hero: <p class="lead">bajada</p> y <div class="hero__actions"> con los dos botones -->
+          <p class="lead">Cuidamos tu sonrisa en cada etapa, con atención cercana y profesional. Guardia odontológica para niños y adultos las 24 horas, todos los días del año.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">Pedir turno por WhatsApp</a>
+            <a class="btn btn--secondary" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20tengo%20una%20urgencia%20odontol%C3%B3gica." target="_blank" rel="noopener">Urgencias 24 hs</a>
+          </div>
         </div>
-        <!-- feat/hero:
-        <div class="hero__media" data-reveal>
-          <img class="hero__photo" src="assets/img/doctora-escritorio.webp" alt="…" width="799" height="1200" fetchpriority="high">
+        <div class="hero__media">
+          <img class="hero__photo" src="assets/img/doctora-escritorio.webp" alt="Od. Nadia Capararo en el consultorio" width="799" height="1200" fetchpriority="high">
         </div>
-        -->
       </div>
     </section>
 
-    <!-- Sin título en CONTENIDO.md: div en lugar de section -->
-    <div class="section" id="confianza">
+    <section class="section section--trust" id="confianza" aria-labelledby="confianza-titulo">
       <div class="container">
-        <!-- Bloques de confianza: feat/confianza -->
+        <h2 class="visually-hidden" id="confianza-titulo">Por qué elegir Najo</h2>
+        <ul class="trust-list" data-reveal-group>
+          <li class="trust">
+            <h3 class="trust__title">Guardia 24 hs</h3>
+            <p class="trust__text">Niños y adultos, los 365 días del año.</p>
+          </li>
+          <li class="trust">
+            <h3 class="trust__title">En Florencio Varela</h3>
+            <p class="trust__text">Buenos Aires 3173, entre Sallares y Mitre.</p>
+          </li>
+          <li class="trust">
+            <h3 class="trust__title">Reintegro de obras sociales</h3>
+            <p class="trust__text">Atención particular con factura para que gestiones tu reintegro.</p>
+          </li>
+        </ul>
       </div>
-    </div>
+    </section>
 
     <section class="section" id="tratamientos" aria-labelledby="tratamientos-titulo">
       <div class="container">

@@ -504,6 +504,69 @@ html:not(.js) .site-nav {
   border-radius: var(--radius-crown);
 }
 
+/* Hero en mobile (< 768px): todo el bloque tiene que entrar en la primera pantalla.
+   Va en max-width para no tocar tablet ni desktop. */
+@media (max-width: 767.98px) {
+  .hero {
+    padding-top: var(--space-4);
+  }
+
+  .hero__grid {
+    gap: var(--space-5);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.875rem, 1.2rem + 3vw, 2.375rem);
+  }
+
+  .hero__text > * + * {
+    margin-top: var(--space-4);
+  }
+
+  /* En una fila si entran; si no, cada uno ocupa el ancho completo */
+  .hero__actions {
+    gap: var(--space-2);
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 auto;
+    padding-inline: var(--space-4);
+    font-size: 0.9375rem;
+  }
+
+  /* Foto más baja: la forma de corona se mantiene y el recorte queda en la cara */
+  .hero__photo {
+    max-height: 45vh;
+    max-height: 45svh;
+    object-position: 46% 32%;
+  }
+}
+
+/* ---------- Bloques de confianza: ítems planos con líneas finas ---------- */
+
+/* Pegados al hero: su padding inferior ya separa */
+.section--trust {
+  padding-top: 0;
+}
+
+.trust-list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.trust {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.trust__text {
+  margin-top: var(--space-1);
+  max-width: 36ch;
+  color: var(--color-text-muted);
+}
+
 /* ---------- Tratamientos: grilla plana con líneas finas ---------- */
 
 .treatments-group + .treatments-group {
@@ -714,6 +777,11 @@ html:not(.js) .site-nav {
   .treatments-list {
     grid-template-columns: repeat(2, 1fr);
     column-gap: var(--space-7);
+  }
+
+  .trust-list {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--space-6);
   }
 }
 

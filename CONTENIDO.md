@@ -39,6 +39,8 @@ Imagen: doctora-escritorio.webp
 
 ## 2. Bloques de confianza (debajo del hero)
 
+Título (h2, oculto a la vista; solo para lectores de pantalla): Por qué elegir Najo
+
 1. Guardia 24 hs — Niños y adultos, los 365 días del año.
 2. En Florencio Varela — Buenos Aires 3173, entre Sallares y Mitre.
 3. Reintegro de obras sociales — Atención particular con factura para que gestiones tu reintegro.

@@ -1,24 +1,42 @@
 /* ==========================================================================
-   Najo — estilos base
+   Najo — estilos
    Mobile-first. Breakpoints: 768px (tablet) y 960px (desktop / nav en línea)
+
+   Principios visuales:
+   - Un solo gesto protagonista: la foto del hero con forma de corona de diente
+     sobre un bloque verde agua. Todo lo demás, plano y aireado.
+   - Radios según jerarquía: botones en píldora, fotos con curvas grandes,
+     ítems de lista planos y separados por líneas finas.
+   - Una única franja oscura (Opiniones + Contacto) que desemboca en el footer.
+   - Movimiento: entrada del hero y aparición escalonada de grupos de contenido.
+     Todo desactivado con prefers-reduced-motion y sin ocultar nada sin JS.
    ========================================================================== */
 
 :root {
   /* Marca */
-  --color-primary: #68c1b4;        /* verde agua: fondos de botón y acentos (no como texto sobre blanco) */
-  --color-dark: #313131;           /* texto principal y fondos oscuros */
-  --color-gray: #acb5bc;           /* bordes y detalles (no como texto sobre blanco) */
+  --color-primary: #68c1b4;        /* verde agua: bloques, botones, acentos (no como texto sobre blanco) */
+  --color-dark: #313131;           /* texto principal y franja oscura */
+  --color-gray: #acb5bc;           /* bordes; texto secundario SOLO sobre fondo oscuro (6,2:1) */
 
-  /* Derivados para contraste AA */
-  --color-primary-dark: #2e7d72;   /* texto/links verdes sobre blanco (~4,9:1) */
-  --color-text-muted: #5e666c;     /* texto secundario sobre blanco (~5,7:1) */
+  /* Derivados para contraste AA sobre blanco */
+  --color-primary-dark: #2e7d72;   /* texto/links/estrellas verdes sobre blanco (4,9:1) */
+  --color-text-muted: #5e666c;     /* texto secundario sobre blanco (5,8:1) */
 
-  /* Fondos */
+  /* Superficies */
   --color-bg: #ffffff;
-  --color-bg-warm: #faf8f5;
+  --color-surface: #eff7f5;        /* tinte menta para superficies puntuales */
+  --color-line: #dde3e6;           /* separadores decorativos */
+
+  /* Franja oscura (#313131) */
+  --color-on-dark: #f4f6f7;        /* texto principal: 11,6:1 */
+  --color-on-dark-muted: var(--color-gray); /* texto secundario: 6,2:1 */
+  --color-on-dark-line: rgb(255 255 255 / 0.14);
 
   /* WhatsApp */
-  --color-whatsapp: #128c7e;       /* verde oscuro de WhatsApp: ícono blanco ~4,2:1 */
+  --color-whatsapp: #128c7e;       /* ícono blanco: 4,1:1 */
+
+  /* Foco: se redefine sobre fondo oscuro */
+  --color-focus: var(--color-primary-dark);
 
   /* Tipografía (Nunito: 400, 600, 700, 800) */
   --font-base: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -26,6 +44,13 @@
   --fw-semibold: 600;
   --fw-bold: 700;
   --fw-extrabold: 800;
+
+  --fs-display: clamp(2.375rem, 1.6rem + 3.6vw, 4rem);   /* h1 */
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.625rem);
+  --fs-h3: 1.25rem;
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-small: 0.875rem;
+  --measure: 65ch;
 
   /* Espaciado */
   --space-1: 0.25rem;
@@ -35,15 +60,23 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
 
-  /* Forma */
+  /* Forma: radios por jerarquía */
   --radius-sm: 0.5rem;
-  --radius-md: 1rem;
   --radius-pill: 999px;
-  --shadow-soft: 0 4px 20px rgb(49 49 49 / 0.08);
-  --shadow-float: 0 6px 18px rgb(49 49 49 / 0.25);
+  /* Corona de diente: arriba ancha y redondeada (levemente asimétrica), abajo casi recta */
+  --radius-crown: 50% 50% 1.75rem 1.75rem / 30% 34% 1.75rem 1.75rem;
+  --radius-media: 1.75rem;
+
+  --shadow-soft: 0 6px 24px rgb(49 49 49 / 0.08);
+  --shadow-float: 0 6px 18px rgb(49 49 49 / 0.28);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --reveal-distance: 1.25rem;
+  --reveal-stagger: 90ms;
 
   /* Layout */
   --container-max: 75rem;          /* 1200px */
@@ -105,13 +138,44 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-primary-dark);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
 /* El <main> recibe foco desde "Saltar al contenido"; no necesita anillo */
 main:focus {
   outline: none;
+}
+
+/* ---------- Tipografía ---------- */
+
+h1 {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+}
+
+.lead {
+  max-width: 38rem;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--color-text-muted);
 }
 
 /* ---------- Utilidades ---------- */
@@ -152,14 +216,14 @@ main:focus {
   transform: none;
 }
 
-/* ---------- Botones ---------- */
+/* ---------- Botones (píldora) ---------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 2.75rem;             /* 44px: área táctil */
+  min-height: 3rem;
   padding: var(--space-3) var(--space-5);
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
@@ -168,17 +232,17 @@ main:focus {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Verde agua con texto oscuro: 6,1:1 */
+/* Verde agua con texto oscuro: 6,1:1 (igual en fondo claro y en la franja oscura) */
 .btn--primary {
   background-color: var(--color-primary);
   color: var(--color-dark);
 }
 
 .btn--primary:hover {
-  background-color: #7fcbc0;
+  background-color: #7fcbc0;       /* texto #313131: 6,9:1 */
 }
 
 .btn--secondary {
@@ -188,7 +252,55 @@ main:focus {
 }
 
 .btn--secondary:hover {
-  background-color: var(--color-bg-warm);
+  background-color: var(--color-surface);
+}
+
+/* ---------- Indicador "Guardia 24 hs" ---------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-dark);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  line-height: 1.8;
+}
+
+.status__dot {
+  position: relative;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-inline: 0.25rem;
+  border-radius: 50%;
+  background-color: var(--color-primary-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status__dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    animation: status-pulse 2.4s var(--ease-out) infinite;
+  }
+}
+
+@keyframes status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
 }
 
 /* ---------- Header ---------- */
@@ -207,6 +319,7 @@ main:focus {
 
 .site-header__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-height);
@@ -273,10 +386,6 @@ main:focus {
   display: none;
 }
 
-.site-header__inner {
-  flex-wrap: wrap;
-}
-
 /* Sin JS: el menú se ve debajo del logo */
 html:not(.js) .site-nav {
   display: block;
@@ -293,10 +402,14 @@ html:not(.js) .site-nav {
   max-height: calc(100vh - var(--header-height));
   max-height: calc(100dvh - var(--header-height));
   overflow-y: auto;
-  padding: var(--space-2) var(--container-pad) var(--space-6);
+  padding: var(--space-4) var(--container-pad) var(--space-6);
   background-color: var(--color-bg);
-  border-top: 1px solid var(--color-gray);
+  border-top: 1px solid var(--color-line);
   box-shadow: var(--shadow-soft);
+}
+
+.site-nav__status {
+  margin-bottom: var(--space-3);
 }
 
 .site-nav__list {
@@ -307,12 +420,12 @@ html:not(.js) .site-nav {
 .site-nav__link {
   display: flex;
   align-items: center;
-  min-height: 3rem;
-  padding-inline: var(--space-2);
-  border-bottom: 1px solid #e6eaed;
+  min-height: 3.25rem;
+  padding-inline: var(--space-1);
+  border-bottom: 1px solid var(--color-line);
   color: var(--color-dark);
-  font-size: 1.125rem;
-  font-weight: var(--fw-semibold);
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
   text-decoration: none;
 }
 
@@ -329,40 +442,193 @@ html:not(.js) .site-nav {
   display: none;
 }
 
-/* ---------- Secciones (estructura base) ---------- */
+/* ---------- Secciones ---------- */
 
 .section {
   padding-block: var(--space-8);
 }
 
-.section:nth-of-type(even) {
-  background-color: var(--color-bg-warm);
+.section__header {
+  max-width: var(--measure);
+  margin-bottom: var(--space-6);
 }
 
-h1 {
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  font-weight: var(--fw-extrabold);
-  line-height: 1.15;
+.section__header .lead {
+  margin-top: var(--space-3);
 }
 
-h2 {
-  font-size: clamp(1.625rem, 4vw, 2.25rem);
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero__text > * + * {
+  margin-top: var(--space-5);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Gesto protagonista: foto con forma de corona sobre un bloque verde agua desplazado */
+.hero__media {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 26rem);
+  margin-right: var(--space-4);
+}
+
+.hero__media::before {
+  content: "";
+  position: absolute;
+  inset: 9% -1rem -1rem 14%;
+  border-radius: var(--radius-crown);
+  background-color: var(--color-primary);
+}
+
+.hero__photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 40% 30%;
+  border-radius: var(--radius-crown);
+}
+
+/* ---------- Tratamientos: grilla plana con líneas finas ---------- */
+
+.treatments-group + .treatments-group {
+  margin-top: var(--space-8);
+}
+
+.treatments-list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.treatment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.treatment__desc {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+}
+
+.treatment__cta {
+  margin-top: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-4);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  color: var(--color-dark);
   font-weight: var(--fw-bold);
-  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
-/* ---------- Footer ---------- */
+.treatment__cta:hover {
+  background-color: var(--color-primary);
+}
+
+/* ---------- Estrellas de reseñas ---------- */
+
+.stars {
+  display: inline-flex;
+  gap: 0.125rem;
+  color: var(--color-primary-dark);  /* sobre blanco: 4,9:1 */
+}
+
+.stars svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ---------- Franja oscura (Opiniones + Contacto) ---------- */
+
+.section--dark {
+  --color-focus: var(--color-primary);         /* foco sobre #313131: 6,1:1 */
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
+}
+
+.section--dark + .section--dark {
+  padding-top: 0;
+}
+
+.section--dark + .section--dark > .container {
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-on-dark-line);
+}
+
+.section--dark .lead,
+.section--dark .text-muted {
+  color: var(--color-on-dark-muted);           /* #ACB5BC: 6,2:1 */
+}
+
+.section--dark a:not(.btn) {
+  color: var(--color-primary);                 /* 6,1:1 */
+}
+
+.section--dark .stars {
+  color: var(--color-primary);                 /* 6,1:1 */
+}
+
+.section--dark .btn--secondary {
+  border-color: var(--color-on-dark);
+  color: var(--color-on-dark);
+}
+
+.section--dark .btn--secondary:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+.section--dark .status {
+  background-color: rgb(255 255 255 / 0.08);
+  color: var(--color-on-dark);
+}
+
+.section--dark .status__dot {
+  background-color: var(--color-primary);
+}
+
+/* ---------- Footer (continúa la franja oscura) ---------- */
 
 .site-footer {
-  padding-block: var(--space-7);
+  --color-focus: var(--color-primary);
+  padding-top: var(--space-7);
   /* Espacio extra para que el botón flotante no tape el contenido final */
   padding-bottom: calc(var(--space-7) + 4.5rem);
   background-color: var(--color-dark);
-  color: #dfe3e4;
+  color: var(--color-on-dark);
+}
+
+.site-footer > .container {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-on-dark-line);
 }
 
 .site-footer__copy {
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
+  color: var(--color-on-dark-muted);
 }
 
 /* ---------- Botón flotante de WhatsApp ---------- */
@@ -392,11 +658,39 @@ h2 {
   outline-color: var(--color-dark);
 }
 
+/* ---------- Aparición al hacer scroll ----------
+   El estado oculto existe SOLO si:
+   1) main.js agregó la clase .js al <html>, y
+   2) el usuario no pidió reducir el movimiento.
+   Sin JS (o con movimiento reducido) todo el contenido se ve desde el principio.
+   Uso: data-reveal en un elemento suelto; data-reveal-group en un contenedor
+   para que sus hijos aparezcan escalonados. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal],
+  .js [data-reveal-group] > * {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    transition:
+      opacity 0.7s var(--ease-out),
+      transform 0.7s var(--ease-out);
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger));
+  }
+
+  .js [data-reveal].is-visible,
+  .js [data-reveal-group] > .is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -412,6 +706,15 @@ h2 {
   .section {
     padding-block: var(--space-9);
   }
+
+  .section--dark + .section--dark > .container {
+    padding-top: var(--space-9);
+  }
+
+  .treatments-list {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-7);
+  }
 }
 
 /* ==========================================================================
@@ -421,6 +724,7 @@ h2 {
 @media (min-width: 960px) {
   :root {
     --header-height: 5rem;
+    --nav-gap: var(--space-5);
   }
 
   .site-header__inner {
@@ -436,7 +740,7 @@ h2 {
   .js .site-nav.is-open {
     display: flex;
     align-items: center;
-    gap: var(--space-6);
+    gap: var(--nav-gap);
     position: static;
     width: auto;
     max-height: none;
@@ -447,9 +751,37 @@ h2 {
     background: none;
   }
 
+  /* Versión compacta al lado de "Pedir turno": punto + "24 hs".
+     "Guardia" queda oculto a la vista pero lo sigue leyendo el lector de pantalla.
+     Es un <p> (no recibe foco), así que reordenarlo no altera el orden de tabulación. */
+  .site-nav__status {
+    order: 1;
+    margin: 0 calc(var(--space-2) * -1) 0 0;
+    padding-inline: var(--space-3);
+    white-space: nowrap;
+  }
+
+  .site-nav__status .status__dot {
+    margin-inline: 0;
+  }
+
+  .site-nav__status-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .site-nav__cta {
+    order: 2;
+  }
+
   .site-nav__list {
     display: flex;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
 
   .site-nav__link {
@@ -457,6 +789,7 @@ h2 {
     padding-inline: 0;
     border-bottom: 0;
     font-size: 1rem;
+    font-weight: var(--fw-semibold);
   }
 
   .site-nav__cta {
@@ -470,5 +803,28 @@ h2 {
 
   .site-nav__cta-short {
     display: inline;
+  }
+
+  .hero {
+    padding-block: var(--space-7) var(--space-9);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-8);
+  }
+
+  .hero__media {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --nav-gap: var(--space-6);
+  }
+
+  .site-nav__list {
+    gap: var(--space-5);
   }
 }

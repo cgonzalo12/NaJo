@@ -71,6 +71,24 @@ Imagen reservada para esta subsección: belleza-facial-aplicacion.webp
 
 Cada tarjeta lleva un link "Consultar" a WhatsApp con el mensaje de tratamiento.
 
+Formato: carrusel horizontal de tarjetas (foto 4/3, nombre, descripción y "Consultar").
+
+Fotos de tratamientos (WebP en assets/img/tratamientos/, decorativas: alt=""):
+- operatoria-dental.webp
+- cirugias.webp
+- protesis.webp
+- implantes.webp
+- endodoncia.webp
+- blanqueamiento.webp
+- carillas.webp
+- odontopediatria.webp
+- ortodoncia.webp
+- alineadores-dentales.webp
+
+Cierre de la sección (debajo de la lista):
+- Texto: ¿No sabés qué tratamiento necesitás? Escribinos y te orientamos.
+- Botón: "Consultar por WhatsApp" (mensaje general)
+
 ## 4. Equipo
 
 Título: Nuestro equipo

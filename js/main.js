@@ -1,4 +1,4 @@
-// Najo — menú mobile, sombra del header, aparición al hacer scroll, año del footer.
+// Najo — menú mobile, sombra del header, aparición al hacer scroll, flechas del carrusel, año del footer.
 // El scroll suave lo resuelve CSS (scroll-behavior), respetando prefers-reduced-motion.
 
 // Se carga en <head> sin defer para marcar .js antes del primer pintado
@@ -73,6 +73,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealItems.forEach((item) => observer.observe(item));
   }
+
+  // ---------- Carrusel: flechas anterior/siguiente y contador ----------
+  // El desplazamiento y el snap son CSS nativo; acá solo mueven las flechas,
+  // se marcan con aria-disabled en los extremos y se actualiza el contador
+  // "1 / 10" (visible solo en mobile, donde se ve una tarjeta a la vez).
+  // aria-disabled en lugar de disabled: así el botón no pierde el foco.
+  document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector('.carousel__track');
+    const prev = carousel.querySelector('[data-carousel-prev]');
+    const next = carousel.querySelector('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+
+    const current = carousel.querySelector('[data-carousel-current]');
+    const total = carousel.querySelector('[data-carousel-total]');
+    const count = track.children.length;
+    if (total) total.textContent = String(count);
+
+    // Un paso = ancho de una tarjeta + el espacio entre tarjetas
+    const getStep = () => {
+      const card = track.firstElementChild;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const atStart = track.scrollLeft <= 1;
+      const atEnd = track.scrollLeft >= max - 1;
+      prev.setAttribute('aria-disabled', String(atStart));
+      next.setAttribute('aria-disabled', String(atEnd));
+
+      // Solo se escribe si cambió, para que aria-live no repita el anuncio
+      if (current) {
+        const index = atEnd ? count : Math.min(count, Math.round(track.scrollLeft / getStep()) + 1);
+        if (current.textContent !== String(index)) current.textContent = String(index);
+      }
+    };
+
+    const move = (direction) => {
+      track.scrollBy({ left: direction * getStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+
+    prev.addEventListener('click', () => {
+      if (prev.getAttribute('aria-disabled') !== 'true') move(-1);
+    });
+    next.addEventListener('click', () => {
+      if (next.getAttribute('aria-disabled') !== 'true') move(1);
+    });
+
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
 
   // ---------- Año del footer ----------
   const year = document.getElementById('year');

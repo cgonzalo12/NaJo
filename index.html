@@ -120,31 +120,97 @@
 
     <section class="section" id="tratamientos" aria-labelledby="tratamientos-titulo">
       <div class="container">
-        <h2 id="tratamientos-titulo">Tratamientos</h2>
-        <div class="treatments-group" id="tratamientos-odontologia">
-          <!-- Odontología: feat/tratamientos
-
-          Patrón de cada ítem (nombre y descripción, de CONTENIDO.md):
-          - El link "Consultar" lleva el tratamiento en texto visually-hidden,
-            así el nombre accesible es "Consultar por Implantes" y la parte
-            visible ("Consultar") coincide con el inicio (sirve para control por voz).
-          - El mensaje es "Hola Najo, quiero consultar por [Tratamiento]."
-            codificado como URL (encodeURIComponent). Ejemplos:
-              Implantes       → ...?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Implantes.
-              Odontopediatría → ...?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Odontopediatr%C3%ADa.
-
-          <ul class="treatments-list" data-reveal-group>
-            <li class="treatment">
-              <h3 class="treatment__name">Implantes</h3>
-              <p class="treatment__desc">…</p>
-              <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Implantes." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Implantes</span></a>
-            </li>
-          </ul>
-          -->
+        <div class="section__header">
+          <h2 id="tratamientos-titulo">Tratamientos</h2>
+          <p class="lead">Todo lo que tu sonrisa necesita, en un solo lugar.</p>
         </div>
-        <!-- Belleza facial (postergado): segundo grupo de tarjetas
+        <div class="treatments-group" id="tratamientos-odontologia">
+          <div class="carousel" data-carousel data-reveal>
+            <!-- Flechas: solo con JS. aria-disabled (no disabled) para no perder el foco en los extremos -->
+            <div class="carousel__controls">
+              <button class="carousel__btn" type="button" data-carousel-prev aria-controls="carrusel-odontologia" aria-label="Tratamiento anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="carousel__btn" type="button" data-carousel-next aria-controls="carrusel-odontologia" aria-label="Tratamiento siguiente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <!-- La lista es el contenedor con scroll: tabindex="0" para recorrerla con las flechas del teclado -->
+            <ul class="carousel__track" id="carrusel-odontologia" tabindex="0" aria-label="Tratamientos de odontología">
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/operatoria-dental.webp" alt="" width="420" height="677" loading="lazy">
+                <h3 class="treatment__name">Operatoria dental</h3>
+                <p class="treatment__desc">Tratamiento de caries y restauraciones para recuperar la forma y la función de tus dientes.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Operatoria%20dental." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Operatoria dental</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/cirugias.webp" alt="" width="500" height="636" loading="lazy">
+                <h3 class="treatment__name">Cirugías</h3>
+                <p class="treatment__desc">Extracciones y procedimientos quirúrgicos bucales, incluidas las muelas de juicio.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Cirug%C3%ADas." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Cirugías</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/protesis.webp" alt="" width="399" height="599" loading="lazy">
+                <h3 class="treatment__name">Prótesis</h3>
+                <p class="treatment__desc">Reemplazo de piezas dentales con prótesis fijas o removibles, a medida.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Pr%C3%B3tesis." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Prótesis</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/implantes.webp" alt="" width="453" height="623" loading="lazy">
+                <h3 class="treatment__name">Implantes</h3>
+                <p class="treatment__desc">Reposición de dientes perdidos con implantes, para volver a masticar y sonreír con seguridad.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Implantes." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Implantes</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/endodoncia.webp" alt="" width="420" height="590" loading="lazy">
+                <h3 class="treatment__name">Endodoncia</h3>
+                <p class="treatment__desc">Tratamiento de conducto para conservar dientes con caries profundas o dolor.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Endodoncia." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Endodoncia</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/blanqueamiento.webp" alt="" width="644" height="676" loading="lazy">
+                <h3 class="treatment__name">Blanqueamiento</h3>
+                <p class="treatment__desc">Aclarado del color de los dientes, con evaluación profesional previa.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Blanqueamiento." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Blanqueamiento</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/carillas.webp" alt="" width="487" height="679" loading="lazy">
+                <h3 class="treatment__name">Carillas</h3>
+                <p class="treatment__desc">Mejoran la forma, el tamaño y el color de los dientes visibles.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Carillas." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Carillas</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/odontopediatria.webp" alt="" width="494" height="659" loading="lazy">
+                <h3 class="treatment__name">Odontopediatría</h3>
+                <p class="treatment__desc">Atención pensada para los más chicos, desde sus primeras visitas.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Odontopediatr%C3%ADa." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Odontopediatría</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/ortodoncia.webp" alt="" width="562" height="653" loading="lazy">
+                <h3 class="treatment__name">Ortodoncia</h3>
+                <p class="treatment__desc">Corrección de la posición de los dientes y la mordida con brackets.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Ortodoncia." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Ortodoncia</span></a>
+              </li>
+              <li class="treatment">
+                <img class="treatment__media" src="assets/img/tratamientos/alineadores-dentales.webp" alt="" width="499" height="428" loading="lazy">
+                <h3 class="treatment__name">Alineadores dentales</h3>
+                <p class="treatment__desc">Ortodoncia con placas transparentes, removibles y casi invisibles.</p>
+                <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Alineadores%20dentales." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Alineadores dentales</span></a>
+              </li>
+            </ul>
+            <!-- Contador (solo mobile y con JS): se ve "1 / 10", el lector anuncia "Tratamiento 1 de 10" -->
+            <p class="carousel__status" aria-live="polite" aria-atomic="true"><span class="visually-hidden">Tratamiento </span><span data-carousel-current>1</span><span aria-hidden="true"> / </span><span class="visually-hidden"> de </span><span data-carousel-total>10</span></p>
+          </div>
+        </div>
+        <!-- Belleza facial (postergado): segundo grupo, se suma cuando el cliente pase la lista.
+          - Mismo patrón que Odontología: otro .carousel con sus flechas (aria-controls a su
+            propia lista, con id y aria-label propios) e ítems .treatment con foto, nombre,
+            descripción y link "Consultar" + texto visually-hidden " por [Tratamiento]".
+          - Al haber dos grupos se muestran los subtítulos: "Odontología" y "Belleza facial"
+            como h3, y los nombres de los tratamientos pasan de h3 a h4 (también en Odontología).
+          - Imagen reservada: assets/img/belleza-facial-aplicacion.webp (con loading="lazy").
         <div class="treatments-group" id="tratamientos-belleza-facial"></div>
         -->
+        <div class="treatments-help">
+          <p class="treatments-help__text">¿No sabés qué tratamiento necesitás? Escribinos y te orientamos.</p>
+          <a class="btn btn--primary" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
       </div>
     </section>
 

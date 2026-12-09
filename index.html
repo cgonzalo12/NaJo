@@ -64,6 +64,7 @@
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <p class="status site-nav__status"><span class="status__dot" aria-hidden="true"></span><span class="site-nav__status-word">Guardia </span>24 hs</p>
         <ul class="site-nav__list">
           <li><a class="site-nav__link" href="#tratamientos">Tratamientos</a></li>
           <li><a class="site-nav__link" href="#equipo">Equipo</a></li>
@@ -80,10 +81,18 @@
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section class="section section--hero" id="inicio">
-      <div class="container">
-        <h1>Odontología integral y belleza facial en Florencio Varela</h1>
-        <!-- Contenido del hero: feat/hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__text" data-reveal-group>
+          <!-- feat/hero: antes del h1, <p class="status"><span class="status__dot" aria-hidden="true"></span>Guardia 24 hs</p> -->
+          <h1>Odontología integral y belleza facial en Florencio Varela</h1>
+          <!-- feat/hero: <p class="lead">bajada</p> y <div class="hero__actions"> con los dos botones -->
+        </div>
+        <!-- feat/hero:
+        <div class="hero__media" data-reveal>
+          <img class="hero__photo" src="assets/img/doctora-escritorio.webp" alt="…" width="799" height="1200" fetchpriority="high">
+        </div>
+        -->
       </div>
     </section>
 
@@ -98,7 +107,25 @@
       <div class="container">
         <h2 id="tratamientos-titulo">Tratamientos</h2>
         <div class="treatments-group" id="tratamientos-odontologia">
-          <!-- Odontología: feat/tratamientos -->
+          <!-- Odontología: feat/tratamientos
+
+          Patrón de cada ítem (nombre y descripción, de CONTENIDO.md):
+          - El link "Consultar" lleva el tratamiento en texto visually-hidden,
+            así el nombre accesible es "Consultar por Implantes" y la parte
+            visible ("Consultar") coincide con el inicio (sirve para control por voz).
+          - El mensaje es "Hola Najo, quiero consultar por [Tratamiento]."
+            codificado como URL (encodeURIComponent). Ejemplos:
+              Implantes       → ...?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Implantes.
+              Odontopediatría → ...?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Odontopediatr%C3%ADa.
+
+          <ul class="treatments-list" data-reveal-group>
+            <li class="treatment">
+              <h3 class="treatment__name">Implantes</h3>
+              <p class="treatment__desc">…</p>
+              <a class="treatment__cta" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20consultar%20por%20Implantes." target="_blank" rel="noopener">Consultar<span class="visually-hidden"> por Implantes</span></a>
+            </li>
+          </ul>
+          -->
         </div>
         <!-- Belleza facial (postergado): segundo grupo de tarjetas
         <div class="treatments-group" id="tratamientos-belleza-facial"></div>
@@ -120,14 +147,14 @@
       </div>
     </section>
 
-    <section class="section" id="opiniones" aria-labelledby="opiniones-titulo">
+    <section class="section section--dark" id="opiniones" aria-labelledby="opiniones-titulo">
       <div class="container">
         <h2 id="opiniones-titulo">Lo que dicen nuestros pacientes</h2>
         <!-- Reseñas: feat/opiniones -->
       </div>
     </section>
 
-    <section class="section" id="contacto" aria-labelledby="contacto-titulo">
+    <section class="section section--dark" id="contacto" aria-labelledby="contacto-titulo">
       <div class="container">
         <h2 id="contacto-titulo">Pedí tu turno</h2>
         <!-- Contacto y mapa: feat/contacto -->

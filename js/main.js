@@ -1,4 +1,4 @@
-// Najo — menú mobile, sombra del header, año del footer.
+// Najo — menú mobile, sombra del header, aparición al hacer scroll, año del footer.
 // El scroll suave lo resuelve CSS (scroll-behavior), respetando prefers-reduced-motion.
 
 // Se carga en <head> sin defer para marcar .js antes del primer pintado
@@ -46,6 +46,33 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
+
+  // ---------- Aparición al hacer scroll ----------
+  // El CSS solo oculta estos elementos bajo .js y sin prefers-reduced-motion,
+  // así que sin JS el contenido se ve igual.
+  document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+    Array.from(group.children).forEach((child, index) => {
+      child.style.setProperty('--reveal-index', index);
+    });
+  });
+
+  const revealItems = document.querySelectorAll('[data-reveal], [data-reveal-group] > *');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    revealItems.forEach((item) => observer.observe(item));
+  }
 
   // ---------- Año del footer ----------
   const year = document.getElementById('year');

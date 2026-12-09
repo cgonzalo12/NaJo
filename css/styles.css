@@ -1,0 +1,474 @@
+/* ==========================================================================
+   Najo — estilos base
+   Mobile-first. Breakpoints: 768px (tablet) y 960px (desktop / nav en línea)
+   ========================================================================== */
+
+:root {
+  /* Marca */
+  --color-primary: #68c1b4;        /* verde agua: fondos de botón y acentos (no como texto sobre blanco) */
+  --color-dark: #313131;           /* texto principal y fondos oscuros */
+  --color-gray: #acb5bc;           /* bordes y detalles (no como texto sobre blanco) */
+
+  /* Derivados para contraste AA */
+  --color-primary-dark: #2e7d72;   /* texto/links verdes sobre blanco (~4,9:1) */
+  --color-text-muted: #5e666c;     /* texto secundario sobre blanco (~5,7:1) */
+
+  /* Fondos */
+  --color-bg: #ffffff;
+  --color-bg-warm: #faf8f5;
+
+  /* WhatsApp */
+  --color-whatsapp: #128c7e;       /* verde oscuro de WhatsApp: ícono blanco ~4,2:1 */
+
+  /* Tipografía (Nunito: 400, 600, 700, 800) */
+  --font-base: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Forma */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 4px 20px rgb(49 49 49 / 0.08);
+  --shadow-float: 0 6px 18px rgb(49 49 49 / 0.25);
+
+  /* Layout */
+  --container-max: 75rem;          /* 1200px */
+  --container-pad: 1.25rem;
+  --header-height: 4.5rem;         /* 72px */
+}
+
+/* ---------- Reset mínimo ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: var(--fw-regular);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-dark);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary-dark);
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+/* El <main> recibe foco desde "Saltar al contenido"; no necesita anillo */
+main:focus {
+  outline: none;
+}
+
+/* ---------- Utilidades ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-dark);
+  color: var(--color-bg);
+  font-weight: var(--fw-bold);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;             /* 44px: área táctil */
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Verde agua con texto oscuro: 6,1:1 */
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+}
+
+.btn--primary:hover {
+  background-color: #7fcbc0;
+}
+
+.btn--secondary {
+  background-color: transparent;
+  border-color: var(--color-dark);
+  color: var(--color-dark);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-bg-warm);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-bg);
+  transition: box-shadow 0.2s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-soft);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+/* El SVG del logo trae mucho aire transparente alrededor (~20% a la izquierda,
+   ~15% arriba y abajo). Se dibuja más alto que el header y se compensa con
+   márgenes negativos, así el logo visible queda más grande y alineado al contenedor. */
+.site-header__logo {
+  --logo-h: calc(var(--header-height) + 1rem);
+  display: block;
+  margin-block: -0.5rem;
+  margin-left: calc(var(--logo-h) * -0.2);
+  border-radius: var(--radius-sm);
+}
+
+.site-header__logo img {
+  width: auto;
+  height: var(--logo-h);
+}
+
+/* Hamburguesa (solo con JS; sin JS el menú queda visible) */
+.nav-toggle {
+  display: none;
+}
+
+.js .nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-dark);
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Navegación mobile */
+.site-nav {
+  display: none;
+}
+
+.site-header__inner {
+  flex-wrap: wrap;
+}
+
+/* Sin JS: el menú se ve debajo del logo */
+html:not(.js) .site-nav {
+  display: block;
+  width: 100%;
+  padding-bottom: var(--space-4);
+}
+
+.js .site-nav.is-open {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  padding: var(--space-2) var(--container-pad) var(--space-6);
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-gray);
+  box-shadow: var(--shadow-soft);
+}
+
+.site-nav__list {
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: var(--space-2);
+  border-bottom: 1px solid #e6eaed;
+  color: var(--color-dark);
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: var(--color-primary-dark);
+}
+
+.site-nav__cta {
+  width: 100%;
+  margin-top: var(--space-5);
+}
+
+.site-nav__cta-short {
+  display: none;
+}
+
+/* ---------- Secciones (estructura base) ---------- */
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.section:nth-of-type(even) {
+  background-color: var(--color-bg-warm);
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 4vw, 2.25rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding-block: var(--space-7);
+  /* Espacio extra para que el botón flotante no tape el contenido final */
+  padding-bottom: calc(var(--space-7) + 4.5rem);
+  background-color: var(--color-dark);
+  color: #dfe3e4;
+}
+
+.site-footer__copy {
+  font-size: 0.875rem;
+}
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+
+.whatsapp-float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  box-shadow: var(--shadow-float);
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.06);
+}
+
+.whatsapp-float:focus-visible {
+  outline-color: var(--color-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Tablet (≥ 768px)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  :root {
+    --container-pad: 2rem;
+  }
+
+  .section {
+    padding-block: var(--space-9);
+  }
+}
+
+/* ==========================================================================
+   Desktop (≥ 960px): navegación en línea
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  :root {
+    --header-height: 5rem;
+  }
+
+  .site-header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .js .nav-toggle {
+    display: none;
+  }
+
+  .site-nav,
+  html:not(.js) .site-nav,
+  .js .site-nav.is-open {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .site-nav__link {
+    min-height: 2.75rem;
+    padding-inline: 0;
+    border-bottom: 0;
+    font-size: 1rem;
+  }
+
+  .site-nav__cta {
+    width: auto;
+    margin-top: 0;
+  }
+
+  .site-nav__cta-long {
+    display: none;
+  }
+
+  .site-nav__cta-short {
+    display: inline;
+  }
+}

@@ -1186,6 +1186,14 @@ html:not(.js) .site-nav {
     padding: var(--space-6);
   }
 
+  /* 8 líneas: el mínimo para que Eliana, Luka y Mayra entren completas a
+     1280px (7-8 líneas) y solo Nora lleve "Leer más". En anchos menores,
+     el botón aparece donde haga falta (main.js mide cada texto). */
+  .js .review__text:not(.is-expanded) {
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+  }
+
   .section {
     padding-block: var(--space-9);
   }

@@ -77,8 +77,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------- Carrusel: flechas anterior/siguiente y contador ----------
   // El desplazamiento y el snap son CSS nativo; acá solo mueven las flechas,
   // se marcan con aria-disabled en los extremos y se actualiza el contador
-  // "1 / 10" (visible solo en mobile, donde se ve una tarjeta a la vez).
+  // "1 / N" (visible solo en mobile, donde se ve una tarjeta a la vez).
+  // Sirve para todos los [data-carousel]; los textos (aria-label, contador) van en el HTML.
   // aria-disabled en lugar de disabled: así el botón no pierde el foco.
+  // Si la lista no tiene scroll (galería en grilla desde 768px), sale del orden de tabulación.
   document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     const track = carousel.querySelector('.carousel__track');
     const prev = carousel.querySelector('[data-carousel-prev]');
@@ -99,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;
+      track.tabIndex = max > 1 ? 0 : -1;
       const atStart = track.scrollLeft <= 1;
       const atEnd = track.scrollLeft >= max - 1;
       prev.setAttribute('aria-disabled', String(atStart));
@@ -106,7 +109,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Solo se escribe si cambió, para que aria-live no repita el anuncio
       if (current) {
-        const index = atEnd ? count : Math.min(count, Math.round(track.scrollLeft / getStep()) + 1);
+        // Sin scroll (grilla) queda en 1; en el extremo, siempre el último
+        let index = 1;
+        if (max > 1) index = atEnd ? count : Math.min(count, Math.round(track.scrollLeft / getStep()) + 1);
         if (current.textContent !== String(index)) current.textContent = String(index);
       }
     };

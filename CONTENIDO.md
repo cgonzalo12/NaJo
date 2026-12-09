@@ -114,7 +114,14 @@ Texto de cierre: En Najo sabemos que ir al odontólogo puede generar nervios. Po
 Título: Tecnología y diagnóstico
 Bajada: Trabajamos con diagnóstico por imágenes y equipamiento actualizado para planificar cada tratamiento con precisión.
 
-Imágenes: equipamiento-endodoncia.webp, diagnostico-tomografia.webp, diagnostico-radiografia.webp, atencion-odontologo-3.webp
+Imágenes: equipamiento-endodoncia.webp, diagnostico-tomografia.webp, diagnostico-radiografia.webp
+(Las fotos atencion-odontologo-* no se usan en esta sección.)
+
+Formato: en mobile, el mismo carrusel que Tratamientos (una foto por vez, flechas y contador "1 / 3"); desde 768px, grilla de 3 columnas centrada. Sin pies de foto.
+Alt de las fotos:
+- equipamiento-endodoncia.webp: Equipo de endodoncia con su pieza de mano, sobre la mesa del consultorio
+- diagnostico-tomografia.webp: Odontóloga revisando una tomografía dental a contraluz
+- diagnostico-radiografia.webp: Odontóloga observando una radiografía dental a contraluz
 
 Nota: diagnostico-tomografia.webp ya tiene difuminados los datos de la paciente. No usar la foto original.
 

@@ -241,8 +241,24 @@
 
     <section class="section" id="consultorio" aria-labelledby="consultorio-titulo">
       <div class="container">
-        <h2 id="consultorio-titulo">Tecnología y diagnóstico</h2>
-        <!-- Galería: feat/consultorio -->
+        <div class="section__header gallery-header">
+          <h2 id="consultorio-titulo">Tecnología y diagnóstico</h2>
+          <p class="lead">Trabajamos con diagnóstico por imágenes y equipamiento actualizado para planificar cada tratamiento con precisión.</p>
+        </div>
+
+        <!-- Mismo carrusel que Tratamientos en mobile; desde 768px, grilla de 3 (.carousel--grid) -->
+        <div class="carousel carousel--grid" data-carousel data-reveal>
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-carousel-prev aria-controls="carrusel-consultorio" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="carousel__btn" type="button" data-carousel-next aria-controls="carrusel-consultorio" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <ul class="carousel__track" id="carrusel-consultorio" tabindex="0" aria-label="Fotos del consultorio">
+            <li><img class="gallery__photo" src="assets/img/equipamiento-endodoncia.webp" alt="Equipo de endodoncia con su pieza de mano, sobre la mesa del consultorio" width="900" height="1200" loading="lazy"></li>
+            <li><img class="gallery__photo" src="assets/img/diagnostico-tomografia.webp" alt="Odontóloga revisando una tomografía dental a contraluz" width="799" height="1200" loading="lazy"></li>
+            <li><img class="gallery__photo" src="assets/img/diagnostico-radiografia.webp" alt="Odontóloga observando una radiografía dental a contraluz" width="799" height="1200" loading="lazy"></li>
+          </ul>
+          <p class="carousel__status" aria-live="polite" aria-atomic="true"><span class="visually-hidden">Foto </span><span data-carousel-current>1</span><span aria-hidden="true"> / </span><span class="visually-hidden"> de </span><span data-carousel-total>3</span></p>
+        </div>
       </div>
     </section>
 

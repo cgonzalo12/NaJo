@@ -35,7 +35,7 @@ Botones:
 - Primario: "Pedir turno por WhatsApp" (mensaje general)
 - Secundario: "Urgencias 24 hs" (abre WhatsApp con mensaje de urgencia)
 
-Imagen sugerida: doctora-retrato.webp
+Imagen: doctora-escritorio.webp
 
 ## 2. Bloques de confianza (debajo del hero)
 
@@ -74,7 +74,7 @@ Cada tarjeta lleva un link "Consultar" a WhatsApp con el mensaje de tratamiento.
 Título: Nuestro equipo
 
 - Od. Nadia Capararo — M.P. 25.098
-  Foto: el archivo cuyo nombre empieza con drnadia en assets/img/
+  Foto: drnadia.webp (solo para esta tarjeta; no usar en el hero)
   Especialidad y bio: POSTERGADO. En la primera versión mostrar solo nombre, matrícula y foto.
 
 - Od. José Ignacio Tesone — M.P. 25.099

@@ -1049,6 +1049,72 @@ html:not(.js) .site-nav {
   margin-top: var(--space-7);
 }
 
+/* ---------- Contacto ----------
+   Mobile: datos y botones arriba, mapa abajo. Desde 768px: dos columnas. */
+
+.contact {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.contact__lead {
+  margin-top: var(--space-3);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* En una fila si entran; si no, cada uno ocupa el ancho completo */
+.contact__actions .btn {
+  flex: 1 1 auto;
+}
+
+.contact__data {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-on-dark-line);
+}
+
+.contact__item dt {
+  color: var(--color-on-dark-muted);           /* 6,2:1 */
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+}
+
+.contact__item dd {
+  margin: 0;
+}
+
+/* Mapa: tamaño fijo (4/3) para que no salte al cargar; fondo mientras carga */
+.map {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background-color: rgb(255 255 255 / 0.05);
+}
+
+.map__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact__directions {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--space-2);
+  font-weight: var(--fw-bold);
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- Footer (continúa la franja oscura) ---------- */
 
 .site-footer {
@@ -1065,7 +1131,57 @@ html:not(.js) .site-nav {
   border-top: 1px solid var(--color-on-dark-line);
 }
 
+.site-footer a {
+  color: var(--color-primary);                 /* 6,1:1 */
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-on-dark-line);
+  font-size: 0.9375rem;
+}
+
+/* El SVG trae aire transparente alrededor (como el del header): se compensa */
+.site-footer__logo {
+  --logo-h: 5rem;
+  width: auto;
+  height: var(--logo-h);
+  margin: -0.75rem 0 -0.5rem calc(var(--logo-h) * -0.2);
+}
+
+.site-footer__tagline,
+.site-footer__licenses {
+  color: var(--color-on-dark-muted);           /* 6,2:1 */
+}
+
+.site-footer__contact {
+  font-style: normal;
+}
+
+.site-footer__contact > * + *,
+.site-footer__licenses > * + * {
+  margin-top: var(--space-2);
+}
+
+.site-footer__licenses {
+  padding: 0;
+  list-style: none;
+}
+
+/* El número no se corta en "3868-" / "5402" */
+.site-footer__phone {
+  white-space: nowrap;
+}
+
+.site-footer__licenses abbr {
+  text-decoration: none;
+}
+
 .site-footer__copy {
+  margin-top: var(--space-5);
   font-size: var(--fs-small);
   color: var(--color-on-dark-muted);
 }
@@ -1240,6 +1356,24 @@ html:not(.js) .site-nav {
   /* El contador es solo para mobile (se ve una tarjeta a la vez) */
   .js .carousel__status {
     display: none;
+  }
+
+  /* Contacto: datos a la izquierda, mapa a la derecha */
+  .contact {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--space-7);
+  }
+
+  .contact__actions .btn {
+    flex: 0 1 auto;
+  }
+
+  /* Footer: marca | contacto | matrículas */
+  .site-footer__grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
   }
 
   .treatments-help {

@@ -346,15 +346,63 @@
 
     <section class="section section--dark" id="contacto" aria-labelledby="contacto-titulo">
       <div class="container">
-        <h2 id="contacto-titulo">Pedí tu turno</h2>
-        <!-- Contacto y mapa: feat/contacto -->
+        <!-- Mobile: datos y botones arriba, mapa abajo. Desde 768px: datos a la izquierda, mapa a la derecha -->
+        <div class="contact" data-reveal-group>
+          <div class="contact__info">
+            <h2 id="contacto-titulo">Pedí tu turno</h2>
+            <p class="lead contact__lead">Escribinos por WhatsApp y coordinamos tu consulta. Si tenés una urgencia, estamos las 24 horas.</p>
+            <div class="contact__actions">
+              <a class="btn btn--primary" href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">Pedir turno por WhatsApp</a>
+              <a class="btn btn--secondary" href="tel:+5491138685402">Llamar</a>
+            </div>
+            <dl class="contact__data">
+              <div class="contact__item">
+                <dt>Dirección</dt>
+                <dd>Buenos Aires 3173, entre Sallares y Mitre, Florencio Varela</dd>
+              </div>
+              <div class="contact__item">
+                <dt>Horario</dt>
+                <dd>Guardia odontológica 24 hs, los 365 días</dd>
+              </div>
+              <div class="contact__item">
+                <dt>Cobertura</dt>
+                <dd>Atención particular, con reintegro de obras sociales</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="contact__map">
+            <!-- Embed sin API key. loading="lazy": no frena la carga inicial -->
+            <div class="map">
+              <iframe class="map__frame" src="https://www.google.com/maps?q=Buenos+Aires+3173,+Florencio+Varela,+Buenos+Aires&amp;output=embed" title="Mapa: Najo en Buenos Aires 3173, Florencio Varela" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="600" height="450"></iframe>
+            </div>
+            <a class="contact__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Buenos+Aires+3173,+Florencio+Varela,+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <!-- Footer completo: feat/footer -->
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img class="site-footer__logo" src="assets/logo/najo-logo-horizontal-fondo-oscuro.svg" alt="Najo" width="162" height="93" loading="lazy">
+          <p class="site-footer__tagline">Odontología integral y belleza facial</p>
+        </div>
+
+        <address class="site-footer__contact">
+          <p>Buenos Aires 3173, entre Sallares y Mitre, Florencio Varela</p>
+          <p>WhatsApp: <a href="https://wa.me/5491138685402?text=Hola%20Najo%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener" class="site-footer__phone">+54 9 11 3868-5402</a></p>
+          <p>Instagram: <a href="https://instagram.com/odontologianajo" target="_blank" rel="noopener">@odontologianajo</a></p>
+        </address>
+
+        <ul class="site-footer__licenses">
+          <li>Od. Nadia Capararo <abbr title="Matrícula Provincial">M.P.</abbr>&nbsp;25.098</li>
+          <li>Od. José Ignacio Tesone <abbr title="Matrícula Provincial">M.P.</abbr>&nbsp;25.099</li>
+        </ul>
+      </div>
+
       <p class="site-footer__copy">© <span id="year">2026</span> Najo. Todos los derechos reservados.</p>
     </div>
   </footer>

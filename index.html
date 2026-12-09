@@ -216,8 +216,26 @@
 
     <section class="section" id="equipo" aria-labelledby="equipo-titulo">
       <div class="container">
-        <h2 id="equipo-titulo">Nuestro equipo</h2>
-        <!-- Equipo: feat/equipo -->
+        <div class="section__header team-header">
+          <h2 id="equipo-titulo">Nuestro equipo</h2>
+        </div>
+
+        <!-- Especialidad y bio de cada profesional: postergadas (ver CONTENIDO.md).
+             Cuando lleguen, van debajo de la matrícula, en un <p> por tarjeta. -->
+        <ul class="team-list" data-reveal-group>
+          <li class="team-member">
+            <img class="team-member__photo team-member__photo--nadia" src="assets/img/drnadia.webp" alt="Retrato sonriendo con guardapolvo blanco, apoyada en el sillón odontológico" width="799" height="1200" loading="lazy">
+            <h3 class="team-member__name">Od. Nadia Capararo</h3>
+            <p class="team-member__license"><abbr title="Matrícula Provincial">M.P.</abbr> 25.098</p>
+          </li>
+          <li class="team-member">
+            <img class="team-member__photo team-member__photo--jose" src="assets/img/drjose.webp" alt="Retrato sonriendo con ambo celeste, de brazos cruzados" width="812" height="900" loading="lazy">
+            <h3 class="team-member__name">Od. José Ignacio Tesone</h3>
+            <p class="team-member__license"><abbr title="Matrícula Provincial">M.P.</abbr> 25.099</p>
+          </li>
+        </ul>
+
+        <p class="lead team-note" data-reveal>En Najo sabemos que ir al odontólogo puede generar nervios. Por eso te explicamos cada paso y buscamos que te sientas cómodo desde el primer turno.</p>
       </div>
     </section>
 

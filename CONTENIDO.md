@@ -99,7 +99,13 @@ Título: Nuestro equipo
 
 - Od. José Ignacio Tesone — M.P. 25.099
   Foto: drjose.webp
+  [A COMPLETAR] foto original de José sin los gráficos de rayas (la actual tiene rayas verde agua integradas y una línea oscura abajo; se usa así hasta que llegue).
   Especialidad y bio: POSTERGADO. En la primera versión mostrar solo nombre, matrícula y foto.
+
+Formato: "M.P." se marca como <abbr title="Matrícula Provincial">M.P.</abbr>.
+Alt de las fotos: descriptivo sin repetir el nombre (ya está en el título de la tarjeta).
+- drnadia.webp: Retrato sonriendo con guardapolvo blanco, apoyada en el sillón odontológico
+- drjose.webp: Retrato sonriendo con ambo celeste, de brazos cruzados
 
 Texto de cierre: En Najo sabemos que ir al odontólogo puede generar nervios. Por eso te explicamos cada paso y buscamos que te sientas cómodo desde el primer turno.
 

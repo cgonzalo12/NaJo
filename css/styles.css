@@ -721,6 +721,56 @@ html:not(.js) .site-nav {
   font-weight: var(--fw-semibold);
 }
 
+/* ---------- Equipo ---------- */
+
+/* Mobile: una tarjeta debajo de la otra, con ancho tope para que la foto
+   no ocupe toda la pantalla */
+.team-list {
+  display: grid;
+  gap: var(--space-7);
+  max-width: 26rem;
+  padding: 0;
+  list-style: none;
+}
+
+.team-member {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Misma curva grande del hero; 4/5 para que las dos fotos queden iguales */
+.team-member__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-4);
+  object-fit: cover;
+  border-radius: var(--radius-crown);
+}
+
+.team-member__photo--nadia {
+  object-position: 50% 20%;
+}
+
+/* Corre el encuadre a la izquierda: deja afuera la puerta */
+.team-member__photo--jose {
+  object-position: 30% 50%;
+}
+
+.team-member__license {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.team-member__license abbr {
+  text-decoration: none;
+}
+
+.team-note {
+  max-width: var(--measure);
+  margin-top: var(--space-7);
+}
+
 /* ---------- Estrellas de reseñas ---------- */
 
 .stars {
@@ -875,6 +925,20 @@ html:not(.js) .site-nav {
 @media (min-width: 768px) {
   :root {
     --container-pad: 2rem;
+  }
+
+  /* Equipo: lado a lado; el tope evita fotos de 700px de alto en desktop.
+     Título, grilla y cierre centrados sobre el mismo eje. */
+  .team-list {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 50rem;
+    margin-inline: auto;
+  }
+
+  .team-header,
+  .team-note {
+    margin-inline: auto;
+    text-align: center;
   }
 
   .section {

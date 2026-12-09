@@ -567,12 +567,13 @@ html:not(.js) .site-nav {
   color: var(--color-text-muted);
 }
 
-/* ---------- Tratamientos: carrusel horizontal con scroll-snap ----------
+/* ---------- Carrusel horizontal con scroll-snap (Tratamientos y Consultorio) ----------
    Sin librerías. La lista (.carousel__track) es el contenedor con scroll:
    se desliza con el dedo, con la rueda/trackpad, con las flechas del teclado
    (tiene tabindex="0") y, con JS, con los botones.
-   Ancho de tarjeta: mobile 1 a la vez (100%, con contador "1 / 10"),
-   tablet 2 + asoma la tercera, desktop 3. */
+   Ancho de tarjeta: mobile 1 a la vez (100%, con contador "1 / N"),
+   tablet 2 + asoma la tercera, desktop 3.
+   .carousel--grid: carrusel solo en mobile; desde 768px, grilla de 3. */
 
 .treatments-group + .treatments-group {
   margin-top: var(--space-8);
@@ -634,6 +635,63 @@ html:not(.js) .site-nav {
   background-color: transparent;
 }
 
+/* Mobile: flechas superpuestas a los costados de la FOTO (no de la tarjeta).
+   La capa de controles copia el tamaño de la foto: mismo ancho (la tarjeta
+   ocupa todo el carrusel) y su aspect-ratio; arranca donde empieza la foto
+   (padding superior de la lista). No intercepta el deslizamiento. */
+.carousel {
+  --carousel-media-ratio: 4 / 3;
+}
+
+.carousel--grid {
+  --carousel-media-ratio: 3 / 4;
+}
+
+@media (max-width: 767.98px) {
+  .carousel {
+    position: relative;
+  }
+
+  .js .carousel__controls {
+    position: absolute;
+    top: var(--space-2);
+    left: 0;
+    right: 0;
+    z-index: 1;
+    aspect-ratio: var(--carousel-media-ratio);
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding-inline: var(--space-2);   /* ~8px del borde de la foto */
+    pointer-events: none;
+  }
+
+  .carousel__btn {
+    border: 0;
+    background-color: rgb(255 255 255 / 0.85);
+    box-shadow: var(--shadow-float);
+    pointer-events: auto;
+  }
+
+  .carousel__btn:hover,
+  .carousel__btn[aria-disabled="true"]:hover {
+    background-color: rgb(255 255 255 / 0.85);
+  }
+
+  /* En el extremo se atenúa pero sigue enfocable */
+  .carousel__btn[aria-disabled="true"] {
+    opacity: 0.45;
+    box-shadow: none;
+  }
+
+  /* Anillo verde + halo blanco: se ve sobre fotos claras y oscuras */
+  .carousel__btn:focus-visible {
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px #fff;
+    opacity: 1;
+  }
+}
+
 /* Mobile: una tarjeta a la vez. El padding (menor que el gap) deja lugar al
    anillo de foco de los links sin que asome la tarjeta siguiente. */
 /* position: relative: contiene a los .visually-hidden (absolutos) de cada
@@ -665,14 +723,17 @@ html:not(.js) .site-nav {
   display: none;
 }
 
+.carousel__track > * {
+  flex: 0 0 var(--carousel-card);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;         /* mobile: un deslizamiento rápido frena en la próxima */
+}
+
 .treatment {
   display: flex;
-  flex: 0 0 var(--carousel-card);
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;         /* mobile: un deslizamiento rápido frena en la próxima */
 }
 
 .treatment__media {
@@ -769,6 +830,16 @@ html:not(.js) .site-nav {
 .team-note {
   max-width: var(--measure);
   margin-top: var(--space-7);
+}
+
+/* ---------- Consultorio: galería ---------- */
+
+/* 3/4 fijo (más width/height en el HTML): no salta al cargar */
+.gallery__photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-media);
 }
 
 /* ---------- Estrellas de reseñas ---------- */
@@ -936,7 +1007,9 @@ html:not(.js) .site-nav {
   }
 
   .team-header,
-  .team-note {
+  .team-note,
+  .gallery-header,
+  .gallery-header .lead {
     margin-inline: auto;
     text-align: center;
   }
@@ -961,8 +1034,27 @@ html:not(.js) .site-nav {
     scroll-padding-inline: var(--container-pad);
   }
 
-  .treatment {
+  .carousel__track > * {
     scroll-snap-stop: normal;
+  }
+
+  /* Galería: deja de ser carrusel; 3 columnas centradas, sin flechas */
+  .carousel--grid {
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+
+  .carousel--grid .carousel__track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .js .carousel--grid .carousel__controls {
+    display: none;
   }
 
   /* El contador es solo para mobile (se ve una tarjeta a la vez) */
